@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School! - پنل دانش آموزی</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="shalgham.css">
+
+    <style>
+
+        body {
+            background-color: #f1f6fa;
+            font-family: Tahoma, Arial, sans-serif;
+            color: #40566b;
+        }
+
+        /* Navbar */
+
+        .school-navbar {
+            background-color: white;
+            border-bottom: 1px solid #dce8f0;
+            padding: 15px 25px;
+        }
+
+        .school-logo {
+            color: #527d9d;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .school-logo span {
+            color: #9dc9e5;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            background-color: white;
+            min-height: 100%;
+            padding: 25px 15px;
+            border-left: 1px solid #e0eaf1;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #61798d;
+            text-decoration: none;
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #e7f1f8;
+            color: #527d9d;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .welcome-box {
+            background-color: #dcecf7;
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-box h2 {
+            color: #527d9d;
+            margin-bottom: 12px;
+        }
+
+        /* Dashboard Cards */
+
+        .dashboard-card {
+            background-color: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2eaf0;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            box-shadow: 0 4px 15px #dce6ee;
+        }
+
+        .card-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #719fbe;
+        }
+
+        .card-title {
+            color: #58758d;
+            font-size: 15px;
+        }
+
+        /* Sections */
+
+        .content-box {
+            background-color: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 1px solid #e2eaf0;
+        }
+
+        .content-box h4 {
+            color: #527d9d;
+            margin-bottom: 20px;
+        }
+
+        .class-item {
+            background-color: #f4f8fb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .homework-item {
+            padding: 13px;
+            border-bottom: 1px solid #edf1f4;
+        }
+
+        .homework-item label {
+            cursor: pointer;
+        }
+
+        .online-box {
+            background-color: #e8f3fa;
+            padding: 22px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .school-btn {
+            background-color: #85b2d1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+        }
+
+        .school-btn:hover {
+            background-color: #668eac;
+            color: white;
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            color: #8296a7;
+            margin-top: 30px;
+            border-top: 1px solid #e0eaf1;
+        }
+
+        /* Responsive */
+
+        @media screen and (max-width: 768px) {
+
+            .sidebar {
+                min-height: auto;
+                border-left: none;
+                border-bottom: 1px solid #e0eaf1;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+        }
+
+
+/* Fix Dashboard Layout */
+
+main.main-content {
+    display: block;
+    width: 100%;
+    padding: 30px;
+    gap: 0;
+    align-items: initial;
+    justify-content: initial;
+}
+
+/* Fix Dashboard Cards */
+
+.main-content .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Fix Sidebar */
+
+.sidebar {
+    display: block;
+}
+
+/* Fix Dashboard Sections */
+
+.content-box {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dashboard-card {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar school-navbar">
+        <div class="container-fluid">
+
+            <a class="navbar-brand school-logo" href="school.html">
+                School Hejab<span>!</span>
+            </a>
+
+            <div>
+                <span class="text-secondary">پنل دانش آموزی</span>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- Sidebar -->
+
+            <aside class="col-md-2 sidebar">
+
+                <h5 class="text-center mb-4">منوی اصلی</h5>
+
+                <a href="#dashboard" class="active">🏠 داشبورد</a>
+
+                <a href="#classes">📚 کلاس های من</a>
+
+                <a href="#homework">📝 تکالیف</a>
+
+                <a href="#exams">📋 امتحانات</a>
+
+                <a href="#online">💻 کلاس آنلاین</a>
+
+                <a href="#announcements">📢 اطلاعیه ها</a>
+
+                <a href="#library">📖 کتابخانه</a>
+
+                <a href="ghormesabzi.html">🚪 خروج از حساب</a>
+
+            </aside>
+
+
+            <!-- Main Content -->
+
+            <main class="col-md-10 main-content" id="dashboard">
+
+                <!-- Welcome -->
+
+                <section class="welcome-box">
+
+                    <h2>
+                        سلام
+                        <span id="studentName">دانش آموز عزیز</span>
+                        ! 👋
+                    </h2>
+
+                    <p>
+                        به پنل دانش آموزی School! خوش آمدید.
+                    </p>
+
+                    <p>
+                        امروز روز خوبی برای یادگیری و پیشرفت است.
+                    </p>
+
+                    <p id="todayDate"></p>
+
+                </section>
+
+
+                <!-- Dashboard Cards -->
+
+                <section class="row g-3">
+
+                    <div class="col-md-3 col-sm-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-title">تکالیف باقی مانده</div>
+
+                            <div class="card-number" id="homeworkCount">4</div>
+
+                            <p class="text-secondary small">
+                                تکلیف برای انجام دادن
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3 col-sm-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-title">امتحانات آینده</div>
+
+                            <div class="card-number">2</div>
+
+                            <p class="text-secondary small">
+                                امتحان در این هفته
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3 col-sm-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-title">کلاس های امروز</div>
+
+                            <div class="card-number">5</div>
+
+                            <p class="text-secondary small">
+                                برنامه امروز شما
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3 col-sm-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-title">حضور و غیاب</div>
+
+                            <div class="card-number">98%</div>
+
+                            <p class="text-secondary small">
+                                میزان حضور شما
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Classes -->
+
+                <section class="content-box" id="classes">
+
+                    <h4>📚 برنامه کلاس های امروز</h4>
+
+                    <div class="class-item d-flex justify-content-between">
+
+                        <span>ریاضی</span>
+
+                        <span>08:00 - 09:30</span>
+
+                    </div>
+
+                    <div class="class-item d-flex justify-content-between">
+
+                        <span>زبان انگلیسی</span>
+
+                        <span>09:45 - 11:00</span>
+
+                    </div>
+
+                    <div class="class-item d-flex justify-content-between">
+
+                        <span>طراحی سایت</span>
+
+                        <span>11:15 - 12:45</span>
+
+                    </div>
+
+                    <div class="class-item d-flex justify-content-between">
+
+                        <span>دانش فنی</span>
+
+                        <span>13:00 - 14:00</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Online Class -->
+
+                <section class="content-box" id="online">
+
+                    <div class="online-box">
+
+                        <h4>💻 کلاس آنلاین امروز</h4>
+
+                        <p>
+                            کلاس طراحی سایت به صورت آنلاین برگزار می شود.
+                        </p>
+
+                        <p>
+                            ساعت شروع: 16:00
+                        </p>
+
+                        <button class="school-btn" onclick="showClassMessage()">
+                            ورود به کلاس
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Homework -->
+
+                <section class="content-box" id="homework">
+
+                    <h4>📝 تکالیف من</h4>
+
+                    <div class="homework-item">
+
+                        <label>
+                            <input type="checkbox" onclick="completeHomework(this)">
+                            حل تمرین های ریاضی
+                        </label>
+
+                    </div>
+
+                    <div class="homework-item">
+
+                        <label>
+                            <input type="checkbox" onclick="completeHomework(this)">
+                            نوشتن تحقیق زبان انگلیسی
+                        </label>
+
+                    </div>
+
+                    <div class="homework-item">
+
+                        <label>
+                            <input type="checkbox" onclick="completeHomework(this)">
+                            تکمیل پروژه طراحی سایت
+                        </label>
+
+                    </div>
+
+                    <div class="homework-item">
+
+                        <label>
+                            <input type="checkbox" onclick="completeHomework(this)">
+                            مطالعه درس دانش فنی
+                        </label>
+
+                    </div>
+
+                    <p class="mt-3 text-secondary">
+                        با انجام هر تکلیف، تیک آن را فعال کنید.
+                    </p>
+
+                </section>
+
+
+                <!-- Exams -->
+
+                <section class="content-box" id="exams">
+
+                    <h4>📋 امتحانات پیش رو</h4>
+
+                    <div class="class-item">
+                        <strong>امتحان ریاضی</strong>
+                        <p class="mb-0 mt-2">تاریخ: 25 دی</p>
+                    </div>
+
+                    <div class="class-item">
+                        <strong>امتحان طراحی سایت</strong>
+                        <p class="mb-0 mt-2">تاریخ: 28 دی</p>
+                    </div>
+
+                </section>
+
+
+                <!-- Announcements -->
+
+                <section class="content-box" id="announcements">
+
+                    <h4>📢 اطلاعیه های مدرسه</h4>
+
+                    <div class="alert alert-info">
+                        برنامه امتحانات نیمسال در سامانه قرار گرفت.
+                    </div>
+
+                    <div class="alert alert-light border">
+                        دانش آموزان پروژه های خود را تا پایان هفته تحویل دهند.
+                    </div>
+
+                </section>
+
+
+                <!-- Library -->
+
+                <section class="content-box" id="library">
+
+                    <h4>📖 کتابخانه آموزشی</h4>
+
+                    <p>
+                        در این قسمت می توانید منابع آموزشی خود را مشاهده کنید.
+                    </p>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+
+                            <div class="dashboard-card">
+
+                                <h5>📘 ریاضی</h5>
+
+                                <p>منابع و جزوه های ریاضی</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="dashboard-card">
+
+                                <h5>📗 زبان انگلیسی</h5>
+
+                                <p>کتاب و تمرین های زبان</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="dashboard-card">
+
+                                <h5>📙 طراحی سایت</h5>
+
+                                <p>آموزش HTML و CSS</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 School! All Rights Reserved.</p>
+
+        <p>Designed by Helia Shahrokhi</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Display Student Name
+
+        let urlParams = new URLSearchParams(window.location.search);
+
+        let name = urlParams.get("name");
+
+        if (name) {
+            document.getElementById("studentName").innerHTML = name;
+        }
+
+
+        // Display Date
+
+        let today = new Date();
+
+        document.getElementById("todayDate").innerHTML =
+            "تاریخ امروز: " + today.toLocaleDateString("fa-IR");
+
+
+        // Complete Homework
+
+        let homeworkCount = 4;
+
+        function completeHomework(box) {
+
+            if (box.checked) {
+                homeworkCount--;
+            } else {
+                homeworkCount++;
+            }
+
+            document.getElementById("homeworkCount").innerHTML =
+                homeworkCount;
+
+        }
+
+
+        // Online Class Message
+
+        function showClassMessage() {
+
+            alert("لینک کلاس آنلاین هنوز توسط مدرسه ثبت نشده است.");
+
+        }
+
+    </script>
+
+</body>
+</html>

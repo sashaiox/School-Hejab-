@@ -1,0 +1,287 @@
+
+/* General Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f1f6fa;
+    color: #34495e;
+    font-family: Arial, sans-serif;
+}
+
+
+/* Header */
+
+header {
+    background-color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #dceaf3;
+}
+
+header h1 {
+    color: #527d9d;
+    font-size: 30px;
+}
+
+header h1 span {
+    color: #9dc9e5;
+}
+
+nav a {
+    color: #527d9d;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #9dc9e5;
+}
+
+
+/* Main Section */
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 50px 20px;
+}
+
+
+/* Welcome Section */
+
+.welcome {
+    width: 35%;
+    padding: 25px;
+    background-color: #e2eff8;
+    border: 1px solid #d0e3f0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.welcome img {
+    width: 100%;
+    border-radius: 10px;
+    opacity: 0.9;
+}
+
+.welcome h2 {
+    color: #527d9d;
+    margin: 20px 0;
+}
+
+.welcome p {
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+/* Register Form */
+
+.form-box {
+    width: 45%;
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #dceaf3;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #dce5eb;
+}
+
+.form-box h2,
+.login-box h2 {
+    color: #527d9d;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #9aabb8;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+
+/* Form Inputs */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #527d9d;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5e2eb;
+    border-radius: 7px;
+    background-color: #f8fbfd;
+    font-size: 14px;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #8dbbd8;
+    outline: none;
+}
+
+
+/* Gender */
+
+fieldset {
+    border: 1px solid #d5e2eb;
+    border-radius: 7px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+legend {
+    color: #527d9d;
+    padding: 0 8px;
+}
+
+.gender-box {
+    display: flex;
+    gap: 25px;
+    margin-top: 8px;
+}
+
+.gender-box label {
+    font-size: 14px;
+}
+
+
+/* Buttons */
+
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: #91bad6;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #668eac;
+}
+
+
+/* Bottom Text */
+
+.bottom-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.bottom-text a {
+    color: #6899bb;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* Login Page */
+
+.login-main {
+    align-items: center;
+    min-height: 75vh;
+}
+
+.login-image {
+    width: 40%;
+    text-align: center;
+    padding: 20px;
+}
+
+.login-image img {
+    width: 100%;
+    border-radius: 12px;
+    opacity: 0.9;
+}
+
+.login-image h2 {
+    color: #527d9d;
+    margin: 20px 0 10px;
+}
+
+.login-image p {
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.login-box {
+    width: 40%;
+    background-color: white;
+    padding: 40px 30px;
+    border: 1px solid #dceaf3;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #dce5eb;
+}
+
+.remember {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #e2eff8;
+    text-align: center;
+    padding: 20px;
+    color: #66849a;
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* Small Screens */
+
+@media screen and (max-width: 750px) {
+
+    main {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .welcome,
+    .form-box,
+    .login-image,
+    .login-box {
+        width: 95%;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+    }
+
+}
